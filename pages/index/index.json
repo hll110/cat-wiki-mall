@@ -1,0 +1,7 @@
+{
+  "navigationBarTitleText": "猫世界",
+  "navigationStyle": "custom",
+  "usingComponents": {
+    "cat-card": "/components/cat-card/cat-card"
+  }
+}

@@ -1,0 +1,151 @@
+<view class="page">
+  <!-- 自定义导航栏 -->
+  <view class="nav-bar" style="padding-top: {{statusBarHeight}}px;">
+    <view class="nav-actions">
+      <view class="nav-btn" bindtap="goBack">
+        <text class="nav-btn-icon">‹</text>
+      </view>
+      <view class="nav-btn" bindtap="toggleFav">
+        <text class="nav-btn-icon">{{isFav ? '❤️' : '🤍'}}</text>
+      </view>
+    </view>
+  </view>
+
+  <scroll-view scroll-y class="main-scroll" enhanced show-scrollbar="{{false}}">
+    <!-- 沉浸式头部 -->
+    <view class="hero" style="padding-top: {{statusBarHeight + 50}}px;">
+      <view class="hero-bg" style="background: {{heroGradient}};"></view>
+      <view class="hero-deco hero-deco-1"></view>
+      <view class="hero-deco hero-deco-2"></view>
+      <view class="hero-content">
+        <view class="hero-img-wrap">
+          <image class="hero-img" src="{{cat.image}}" mode="aspectFill" />
+        </view>
+        <view class="hero-name-wrap">
+          <text class="hero-name">{{cat.name}}</text>
+          <text class="hero-hot" wx:if="{{cat.hot}}">🔥 国内热门</text>
+        </view>
+        <text class="hero-alias">{{cat.alias}}</text>
+        <view class="hero-tags">
+          <text class="hero-tag" wx:for="{{cat.tags}}" wx:key="*this">{{item}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 基本信息卡片 -->
+    <view class="info-card animate-fadeInUp">
+      <view class="info-grid">
+        <view class="info-item">
+          <text class="info-icon">🌍</text>
+          <text class="info-label">起源</text>
+          <text class="info-value">{{cat.origin}}</text>
+        </view>
+        <view class="info-item">
+          <text class="info-icon">⚖️</text>
+          <text class="info-label">体重</text>
+          <text class="info-value">{{cat.weight}}</text>
+        </view>
+        <view class="info-item">
+          <text class="info-icon">⏳</text>
+          <text class="info-label">寿命</text>
+          <text class="info-value">{{cat.lifespan}}</text>
+        </view>
+        <view class="info-item">
+          <text class="info-icon">📏</text>
+          <text class="info-label">体型</text>
+          <text class="info-value">{{cat.bodyType}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 毛色展示 -->
+    <view class="section animate-fadeInUp" style="animation-delay: 100ms;">
+      <view class="section-header">
+        <text class="section-icon">🎨</text>
+        <text class="section-title">常见毛色</text>
+      </view>
+      <scroll-view scroll-x class="colors-scroll" enhanced show-scrollbar="{{false}}">
+        <view class="colors-list">
+          <view class="color-chip" wx:for="{{cat.colors}}" wx:key="*this">
+            <view class="color-dot" style="background: {{colorMap[index]}};"></view>
+            <text class="color-text">{{item}}</text>
+          </view>
+        </view>
+      </scroll-view>
+    </view>
+
+    <!-- 习性详情 Tab -->
+    <view class="section animate-fadeInUp" style="animation-delay: 200ms;">
+      <view class="section-header">
+        <text class="section-icon">📖</text>
+        <text class="section-title">习性介绍</text>
+      </view>
+
+      <view class="habit-tabs">
+        <view class="habit-tab {{activeTab === 0 ? 'active' : ''}}" bindtap="switchTab" data-tab="0">
+          <text class="tab-emoji">😺</text>
+          <text>性格</text>
+        </view>
+        <view class="habit-tab {{activeTab === 1 ? 'active' : ''}}" bindtap="switchTab" data-tab="1">
+          <text class="tab-emoji">🏃</text>
+          <text>运动</text>
+        </view>
+        <view class="habit-tab {{activeTab === 2 ? 'active' : ''}}" bindtap="switchTab" data-tab="2">
+          <text class="tab-emoji">🧹</text>
+          <text>护理</text>
+        </view>
+        <view class="habit-tab {{activeTab === 3 ? 'active' : ''}}" bindtap="switchTab" data-tab="3">
+          <text class="tab-emoji">👨‍👩‍👧</text>
+          <text>适合</text>
+        </view>
+      </view>
+
+      <view class="habit-content card">
+        <view class="habit-item" wx:if="{{activeTab === 0}}">
+          <text class="habit-label">😺 性格特点</text>
+          <text class="habit-text">{{cat.personality}}</text>
+        </view>
+        <view class="habit-item" wx:if="{{activeTab === 1}}">
+          <text class="habit-label">🏃 运动需求</text>
+          <text class="habit-text">{{cat.exercise}}</text>
+        </view>
+        <view class="habit-item" wx:if="{{activeTab === 2}}">
+          <text class="habit-label">🧹 护理难度</text>
+          <text class="habit-text">{{cat.care}}</text>
+        </view>
+        <view class="habit-item" wx:if="{{activeTab === 3}}">
+          <text class="habit-label">👨‍👩‍👧 适合人群</text>
+          <text class="habit-text">{{cat.suitable}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 趣味小知识 -->
+    <view class="section animate-fadeInUp" style="animation-delay: 300ms;">
+      <view class="section-header">
+        <text class="section-icon">💡</text>
+        <text class="section-title">趣味小知识</text>
+      </view>
+      <view class="funfact-card">
+        <view class="funfact-icon-wrap">
+          <text class="funfact-icon">💡</text>
+        </view>
+        <text class="funfact-text">{{cat.funFact}}</text>
+      </view>
+    </view>
+
+    <!-- 底部操作栏 -->
+    <view class="bottom-actions">
+      <view class="action-item" bindtap="toggleFav">
+        <text class="action-icon">{{isFav ? '❤️' : '🤍'}}</text>
+        <text class="action-label">{{isFav ? '已收藏' : '收藏'}}</text>
+      </view>
+      <button class="share-action" open-type="share">
+        <text class="action-icon">📤</text>
+        <text class="action-label">分享</text>
+      </button>
+    </view>
+
+    <view style="height: 60rpx;"></view>
+  </scroll-view>
+</view>

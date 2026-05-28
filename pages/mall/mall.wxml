@@ -1,0 +1,112 @@
+<view class="page">
+  <!-- 自定义导航栏 -->
+  <view class="nav-bar glass" style="padding-top: {{statusBarHeight}}px;">
+    <view class="nav-content">
+      <text class="nav-title">🛒 猫咪商城</text>
+      <text class="nav-sub">精选好物 · 宠爱猫咪</text>
+    </view>
+  </view>
+
+  <scroll-view scroll-y class="main-scroll" style="padding-top: {{navBarHeight}}px;" enhanced show-scrollbar="{{false}}">
+    <!-- 促销横幅 -->
+    <view class="promo-section">
+      <view class="promo-card">
+        <view class="promo-bg"></view>
+        <view class="promo-content">
+          <view class="promo-left">
+            <text class="promo-tag">限时优惠</text>
+            <text class="promo-title">猫咪好物节</text>
+            <text class="promo-desc">精选零食玩具低至5折</text>
+          </view>
+          <text class="promo-emoji animate-float">🎁</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 分类标签 -->
+    <view class="category-section">
+      <scroll-view scroll-x class="cat-scroll" enhanced show-scrollbar="{{false}}">
+        <view class="cat-list">
+          <view class="cat-tab {{activeTab === 'all' ? 'active' : ''}}" bindtap="switchTab" data-tab="all">
+            <view class="tab-icon-wrap" style="{{activeTab === 'all' ? 'background: linear-gradient(135deg, #FF7043, #FF8A80);' : ''}}">
+              <text class="tab-emoji">🔥</text>
+            </view>
+            <text class="tab-label">全部</text>
+          </view>
+          <view class="cat-tab {{activeTab === 'snack' ? 'active' : ''}}" bindtap="switchTab" data-tab="snack">
+            <view class="tab-icon-wrap" style="{{activeTab === 'snack' ? 'background: linear-gradient(135deg, #FF7043, #FF8A80);' : ''}}">
+              <text class="tab-emoji">🍗</text>
+            </view>
+            <text class="tab-label">零食</text>
+          </view>
+          <view class="cat-tab {{activeTab === 'toy' ? 'active' : ''}}" bindtap="switchTab" data-tab="toy">
+            <view class="tab-icon-wrap" style="{{activeTab === 'toy' ? 'background: linear-gradient(135deg, #FF7043, #FF8A80);' : ''}}">
+              <text class="tab-emoji">🎾</text>
+            </view>
+            <text class="tab-label">玩具</text>
+          </view>
+          <view class="cat-tab {{activeTab === 'supply' ? 'active' : ''}}" bindtap="switchTab" data-tab="supply">
+            <view class="tab-icon-wrap" style="{{activeTab === 'supply' ? 'background: linear-gradient(135deg, #FF7043, #FF8A80);' : ''}}">
+              <text class="tab-emoji">🏠</text>
+            </view>
+            <text class="tab-label">用品</text>
+          </view>
+        </view>
+      </scroll-view>
+    </view>
+
+    <!-- 商品列表 -->
+    <view class="products-section">
+      <view class="products-header">
+        <text class="products-title">{{tabTitle}}</text>
+        <text class="products-count">{{filteredProducts.length}}件商品</text>
+      </view>
+      <view class="product-grid">
+        <view class="product-card" wx:for="{{filteredProducts}}" wx:key="id" style="animation-delay: {{index * 60}}ms;">
+          <view class="product-img" style="background: {{productBgs[index % 4]}};">
+            <text class="product-emoji">{{item.emoji}}</text>
+            <view class="product-badge" wx:if="{{item.tags.length > 0}}">
+              <text>{{item.tags[0]}}</text>
+            </view>
+          </view>
+          <view class="product-info">
+            <text class="product-name">{{item.name}}</text>
+            <text class="product-desc">{{item.description}}</text>
+            <view class="product-bottom">
+              <view class="price-wrap">
+                <text class="price-symbol">¥</text>
+                <text class="price-num">{{item.price}}</text>
+                <text class="price-original" wx:if="{{item.originalPrice > item.price}}">¥{{item.originalPrice}}</text>
+              </view>
+              <text class="product-sales">{{item.sales}}人付款</text>
+            </view>
+            <view class="product-tags">
+              <text class="mini-tag" wx:for="{{item.tags}}" wx:for-item="tag" wx:key="*this">{{tag}}</text>
+            </view>
+            <button class="add-cart-btn" catchtap="addToCart" data-product="{{item}}">
+              <text class="cart-icon">🛒</text>
+              <text>加入购物车</text>
+            </button>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 空状态 -->
+    <view class="empty-state" wx:if="{{filteredProducts.length === 0}}">
+      <text class="empty-emoji">📦</text>
+      <text class="empty-title">暂无商品</text>
+      <text class="empty-desc">敬请期待</text>
+    </view>
+
+    <view style="height: 40rpx;"></view>
+  </scroll-view>
+
+  <!-- 购物车浮标 -->
+  <view class="cart-float" bindtap="goCart" wx:if="{{cartCount > 0}}">
+    <view class="cart-float-inner">
+      <text class="cart-float-icon">🛒</text>
+      <view class="cart-badge">{{cartCount}}</view>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,46 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/detail/detail",
+    "pages/camera/camera",
+    "pages/mall/mall",
+    "pages/cart/cart"
+  ],
+  "window": {
+    "navigationBarBackgroundColor": "#FF8A80",
+    "navigationBarTitleText": "猫世界",
+    "navigationBarTextStyle": "white",
+    "backgroundColor": "#FFF8F6",
+    "backgroundTextStyle": "dark"
+  },
+  "tabBar": {
+    "color": "#BBBBBB",
+    "selectedColor": "#FF7043",
+    "backgroundColor": "#FFFFFF",
+    "borderStyle": "white",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "猫百科",
+        "iconPath": "images/tab-home.png",
+        "selectedIconPath": "images/tab-home-active.png"
+      },
+      {
+        "pagePath": "pages/camera/camera",
+        "text": "拍照识猫",
+        "iconPath": "images/tab-camera.png",
+        "selectedIconPath": "images/tab-camera-active.png"
+      },
+      {
+        "pagePath": "pages/mall/mall",
+        "text": "猫商城",
+        "iconPath": "images/tab-mall.png",
+        "selectedIconPath": "images/tab-mall-active.png"
+      }
+    ]
+  },
+  "sitemapLocation": "sitemap.json",
+  "usingComponents": {
+    "cat-card": "/components/cat-card/cat-card"
+  }
+}

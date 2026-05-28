@@ -1,0 +1,29 @@
+<view class="cat-card animate-fadeInUp" bindtap="onTap" style="animation-delay: {{delay}}ms;">
+  <view class="card-bg" style="background: {{bgGradient}};"></view>
+  <view class="card-content">
+    <view class="card-left">
+      <image class="card-img" src="{{cat.image}}" mode="aspectFill" lazy-load />
+    </view>
+    <view class="card-center">
+      <view class="card-name-wrap">
+        <text class="card-name">{{cat.name}}</text>
+        <text class="hot-badge" wx:if="{{cat.hot}}">🔥</text>
+      </view>
+      <view class="card-meta">
+        <text class="meta-origin">{{cat.origin}}</text>
+        <text class="meta-dot">·</text>
+        <text class="meta-coat">{{cat.coatType}}</text>
+        <text class="meta-dot">·</text>
+        <text class="meta-weight">{{cat.weight}}</text>
+      </view>
+      <view class="card-tags">
+        <text class="tag tag-coral" wx:for="{{cat.tags}}" wx:key="*this" wx:if="{{index < 3}}">{{item}}</text>
+      </view>
+    </view>
+    <view class="card-right">
+      <view class="arrow-wrap">
+        <text class="arrow">›</text>
+      </view>
+    </view>
+  </view>
+</view>
