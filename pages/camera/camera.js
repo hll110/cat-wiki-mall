@@ -1,11 +1,11 @@
 const { cats } = require('../../data/cats')
 
 const resultGradients = [
-  'linear-gradient(135deg, #FF7043, #FF8A80)',
-  'linear-gradient(135deg, #FFB74D, #FFCC80)',
-  'linear-gradient(135deg, #4FC3F7, #81D4FA)',
-  'linear-gradient(135deg, #81C784, #A5D6A7)',
-  'linear-gradient(135deg, #BA68C8, #CE93D8)',
+  'linear-gradient(135deg, #FF9A76, #FFB4A2)',
+  'linear-gradient(135deg, #FFD4A3, #FFE8C8)',
+  'linear-gradient(135deg, #A8E6CF, #C8EDD8)',
+  'linear-gradient(135deg, #FFB4A2, #FFCAB8)',
+  'linear-gradient(135deg, #E8D4F0, #F5EDFA)',
 ]
 
 Page({
@@ -26,6 +26,12 @@ Page({
       statusBarHeight,
       navBarHeight: statusBarHeight + 60
     })
+  },
+
+  onShow() {
+    if (typeof this.getTabBar === 'function' && this.getTabBar()) {
+      this.getTabBar().setData({ selected: 1 })
+    }
   },
 
   takePhoto() {
@@ -91,7 +97,7 @@ Page({
   goDetail() {
     if (this.data.result) {
       wx.navigateTo({
-        url: `/pages/detail/detail?id=${this.data.result.id}`
+        url: `/packageWiki/pages/detail/detail?id=${this.data.result.id}`
       })
     }
   },
@@ -99,7 +105,7 @@ Page({
   goDetailById(e) {
     const id = e.currentTarget.dataset.id
     wx.navigateTo({
-      url: `/pages/detail/detail?id=${id}`
+      url: `/packageWiki/pages/detail/detail?id=${id}`
     })
   }
 })

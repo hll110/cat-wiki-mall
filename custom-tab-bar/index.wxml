@@ -1,0 +1,18 @@
+<view class="tab-bar-wrap" wx:if="{{!hidden}}">
+  <view class="tab-bar">
+    <view
+      wx:for="{{list}}"
+      wx:key="pagePath"
+      class="tab-item {{selected === index ? 'active' : ''}} {{item.center ? 'tab-center' : ''}}"
+      data-index="{{index}}"
+      data-path="{{item.pagePath}}"
+      bindtap="switchTab"
+    >
+      <view class="tab-icon-box {{item.center ? 'center-box' : ''}} {{selected === index && item.center ? 'center-active' : ''}}">
+        <text class="tab-emoji">{{selected === index ? item.activeEmoji : item.emoji}}</text>
+      </view>
+      <text class="tab-text">{{item.text}}</text>
+      <view class="tab-dot" wx:if="{{selected === index && !item.center}}"></view>
+    </view>
+  </view>
+</view>

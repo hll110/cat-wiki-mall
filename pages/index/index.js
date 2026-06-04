@@ -45,6 +45,9 @@ Page({
   },
 
   onShow() {
+    if (typeof this.getTabBar === 'function' && this.getTabBar()) {
+      this.getTabBar().setData({ selected: 0 })
+    }
     this.setData({ favCount: app.globalData.favorites.length })
     if (this.data.activeCategory === 'favorites') {
       this.filterCats()
@@ -109,7 +112,7 @@ Page({
   goDaily() {
     const { dailyCat } = this.data
     wx.navigateTo({
-      url: `/pages/detail/detail?id=${dailyCat.id}`
+      url: `/packageWiki/pages/detail/detail?id=${dailyCat.id}`
     })
   },
 

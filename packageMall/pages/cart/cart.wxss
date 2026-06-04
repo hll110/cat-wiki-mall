@@ -4,7 +4,7 @@
 
 .page {
   min-height: 100vh;
-  background: linear-gradient(180deg, #FFF8F6 0%, #FFF0EC 50%, #FFEAE4 100%);
+  background: linear-gradient(180deg, #FFFBF8 0%, #FFF3EC 50%, #FFEBE3 100%);
 }
 
 /* ── 导航栏 ── */
@@ -16,7 +16,7 @@
   z-index: 999;
   background: rgba(255, 248, 246, 0.88);
   backdrop-filter: blur(24px);
-  border-bottom: 1rpx solid rgba(255, 112, 67, 0.08);
+  border-bottom: 1rpx solid rgba(255, 154, 118, 0.08);
 }
 
 .nav-content {
@@ -39,7 +39,7 @@
 
 .back-icon {
   font-size: 40rpx;
-  color: #3D3D3D;
+  color: #5C4A42;
   line-height: 1;
   margin-top: -4rpx;
 }
@@ -47,7 +47,7 @@
 .nav-title {
   font-size: 34rpx;
   font-weight: 700;
-  background: linear-gradient(135deg, #FF7043, #FF8A80);
+  background: linear-gradient(135deg, #FF9A76, #FFB4A2);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
@@ -102,14 +102,95 @@
 .empty-title {
   font-size: 36rpx;
   font-weight: 700;
-  color: #3D3D3D;
+  color: #5C4A42;
   margin-bottom: 12rpx;
 }
 
 .empty-desc {
   font-size: 26rpx;
-  color: #A1887F;
+  color: #B8A090;
   margin-bottom: 40rpx;
+}
+
+/* ── 收货地址卡片 ── */
+.address-card {
+  display: flex;
+  align-items: center;
+  background: #FFFFFF;
+  border-radius: 24rpx;
+  padding: 24rpx;
+  margin-bottom: 16rpx;
+  box-shadow: 0 4rpx 20rpx rgba(109, 191, 160, 0.08);
+  border: 2rpx solid rgba(109, 191, 160, 0.15);
+  gap: 16rpx;
+}
+
+.address-icon-wrap {
+  width: 64rpx;
+  height: 64rpx;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, rgba(109, 191, 160, 0.15), rgba(168, 150, 212, 0.12));
+  border-radius: 50%;
+}
+
+.address-icon {
+  font-size: 32rpx;
+}
+
+.address-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.address-user {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+  margin-bottom: 6rpx;
+}
+
+.address-name {
+  font-size: 28rpx;
+  font-weight: 700;
+  color: #3D5348;
+}
+
+.address-phone {
+  font-size: 26rpx;
+  color: #7A9488;
+}
+
+.address-detail {
+  font-size: 24rpx;
+  color: #5C6B62;
+  line-height: 1.5;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.address-empty-title {
+  display: block;
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #6DBFA0;
+  margin-bottom: 4rpx;
+}
+
+.address-empty-desc {
+  font-size: 22rpx;
+  color: #A8BDB2;
+}
+
+.address-arrow {
+  flex-shrink: 0;
+  font-size: 36rpx;
+  color: #A8BDB2;
 }
 
 /* ── 购物车头部 ── */
@@ -122,12 +203,12 @@
 
 .cart-header-title {
   font-size: 26rpx;
-  color: #8D6E63;
+  color: #9A8070;
 }
 
 .cart-header-edit {
   font-size: 26rpx;
-  color: #FF7043;
+  color: #FF9A76;
   font-weight: 600;
 }
 
@@ -140,10 +221,11 @@
   display: flex;
   align-items: center;
   background: #FFFFFF;
-  border-radius: 24rpx;
+  border-radius: 28rpx;
   padding: 24rpx;
   margin-bottom: 16rpx;
-  box-shadow: 0 4rpx 20rpx rgba(0, 0, 0, 0.05);
+  box-shadow: 0 4rpx 20rpx rgba(255, 154, 118, 0.06);
+  border: 2rpx solid rgba(255, 212, 163, 0.12);
 }
 
 .check-wrap {
@@ -160,8 +242,8 @@
 }
 
 .check-wrap.checked {
-  background: linear-gradient(135deg, #FF7043, #FF8A80);
-  border-color: #FF7043;
+  background: linear-gradient(135deg, #FF9A76, #FFB4A2);
+  border-color: #FF9A76;
 }
 
 .check-icon {
@@ -194,7 +276,7 @@
   display: block;
   font-size: 28rpx;
   font-weight: 700;
-  color: #3D3D3D;
+  color: #5C4A42;
   margin-bottom: 4rpx;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -204,7 +286,7 @@
 .item-desc {
   display: block;
   font-size: 22rpx;
-  color: #A1887F;
+  color: #B8A090;
   margin-bottom: 12rpx;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -225,13 +307,13 @@
 .item-price-symbol {
   font-size: 22rpx;
   font-weight: 700;
-  color: #FF7043;
+  color: #FF9A76;
 }
 
 .item-price-num {
   font-size: 32rpx;
   font-weight: 800;
-  color: #FF7043;
+  color: #FF9A76;
   margin-left: 2rpx;
 }
 
@@ -239,7 +321,7 @@
   display: flex;
   align-items: center;
   gap: 4rpx;
-  background: #FFF8F6;
+  background: #FFFBF8;
   border-radius: 24rpx;
   padding: 4rpx;
 }
@@ -258,7 +340,7 @@
 
 .qty-btn.minus {
   background: #FFFFFF;
-  color: #8D6E63;
+  color: #9A8070;
   box-shadow: 0 2rpx 6rpx rgba(0, 0, 0, 0.06);
 }
 
@@ -267,9 +349,9 @@
 }
 
 .qty-btn.plus {
-  background: linear-gradient(135deg, #FF7043, #FF8A80);
+  background: linear-gradient(135deg, #FF9A76, #FFB4A2);
   color: #FFFFFF;
-  box-shadow: 0 2rpx 8rpx rgba(255, 112, 67, 0.3);
+  box-shadow: 0 2rpx 8rpx rgba(255, 154, 118, 0.3);
 }
 
 .qty-btn:active {
@@ -279,7 +361,7 @@
 .qty-num {
   font-size: 28rpx;
   font-weight: 700;
-  color: #3D3D3D;
+  color: #5C4A42;
   min-width: 48rpx;
   text-align: center;
 }
@@ -318,7 +400,7 @@
 .recommend-title {
   font-size: 30rpx;
   font-weight: 700;
-  color: #3D3D3D;
+  color: #5C4A42;
 }
 
 .recommend-scroll {
@@ -361,7 +443,7 @@
 .rec-name {
   display: block;
   font-size: 24rpx;
-  color: #3D3D3D;
+  color: #5C4A42;
   padding: 12rpx 14rpx 0;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -378,7 +460,7 @@
 .rec-price {
   font-size: 28rpx;
   font-weight: 700;
-  color: #FF7043;
+  color: #FF9A76;
 }
 
 .rec-add-btn {
@@ -387,12 +469,12 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  background: linear-gradient(135deg, #FF7043, #FF8A80);
+  background: linear-gradient(135deg, #FF9A76, #FFB4A2);
   border-radius: 50%;
   font-size: 28rpx;
   color: #FFFFFF;
   font-weight: 700;
-  box-shadow: 0 2rpx 8rpx rgba(255, 112, 67, 0.3);
+  box-shadow: 0 2rpx 8rpx rgba(255, 154, 118, 0.3);
 }
 
 /* ── 底部结算栏 ── */
@@ -403,12 +485,32 @@
   right: 0;
   display: flex;
   align-items: center;
-  background: rgba(255, 255, 255, 0.95);
+  background: rgba(244, 251, 247, 0.96);
   backdrop-filter: blur(20px);
-  padding: 20rpx 30rpx;
+  padding: 20rpx 24rpx;
   padding-bottom: calc(20rpx + env(safe-area-inset-bottom));
-  box-shadow: 0 -4rpx 24rpx rgba(0, 0, 0, 0.06);
+  box-shadow: 0 -4rpx 24rpx rgba(109, 191, 160, 0.1);
+  border-top: 2rpx solid rgba(109, 191, 160, 0.15);
   z-index: 100;
+  gap: 12rpx;
+}
+
+.checkout-service {
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4rpx;
+  padding: 0 8rpx;
+}
+
+.service-icon {
+  font-size: 36rpx;
+}
+
+.service-label {
+  font-size: 20rpx;
+  color: #7A9488;
 }
 
 .checkout-left {
@@ -423,7 +525,7 @@
 
 .select-all-text {
   font-size: 26rpx;
-  color: #8D6E63;
+  color: #9A8070;
 }
 
 .checkout-center {
@@ -440,36 +542,36 @@
 
 .total-label {
   font-size: 26rpx;
-  color: #8D6E63;
+  color: #9A8070;
 }
 
 .total-symbol {
   font-size: 24rpx;
   font-weight: 700;
-  color: #FF7043;
+  color: #FF9A76;
 }
 
 .total-price {
   font-size: 40rpx;
   font-weight: 800;
-  color: #FF7043;
+  color: #FF9A76;
 }
 
 .total-sub {
   font-size: 22rpx;
-  color: #A1887F;
+  color: #B8A090;
 }
 
 .checkout-btn {
-  background: linear-gradient(135deg, #FF7043, #FF8A80);
+  background: linear-gradient(135deg, #6DBFA0, #A896D4);
   color: #FFFFFF;
   border: none;
   border-radius: 40rpx;
   font-size: 28rpx;
   font-weight: 700;
-  padding: 18rpx 44rpx;
+  padding: 18rpx 36rpx;
   white-space: nowrap;
-  box-shadow: 0 6rpx 20rpx rgba(255, 112, 67, 0.35);
+  box-shadow: 0 6rpx 20rpx rgba(109, 191, 160, 0.35);
 }
 
 .checkout-btn::after {

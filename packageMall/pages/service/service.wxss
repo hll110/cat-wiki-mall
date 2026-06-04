@@ -1,0 +1,253 @@
+.page {
+  min-height: 100vh;
+  background: #EDF5F1;
+}
+
+.nav-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 999;
+  background: rgba(244, 251, 247, 0.95);
+  backdrop-filter: blur(24px);
+  border-bottom: 1rpx solid rgba(109, 191, 160, 0.2);
+}
+
+.nav-row {
+  display: flex;
+  align-items: center;
+  padding: 12rpx 24rpx 16rpx;
+  gap: 12rpx;
+}
+
+.nav-back {
+  width: 64rpx;
+  height: 64rpx;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #FFFFFF;
+  border-radius: 50%;
+}
+
+.back-icon {
+  font-size: 40rpx;
+  color: #3D5348;
+  line-height: 1;
+  margin-top: -4rpx;
+}
+
+.nav-center {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.nav-title {
+  font-size: 32rpx;
+  font-weight: 700;
+  color: #3D5348;
+}
+
+.nav-status {
+  font-size: 20rpx;
+  color: #6DBFA0;
+  margin-top: 2rpx;
+}
+
+.nav-more {
+  flex-shrink: 0;
+  padding: 12rpx 16rpx;
+  font-size: 24rpx;
+  color: #A8BDB2;
+}
+
+.chat-scroll {
+  height: 100vh;
+  box-sizing: border-box;
+}
+
+.chat-list {
+  padding: 20rpx 24rpx;
+}
+
+.msg-row {
+  display: flex;
+  align-items: flex-start;
+  margin-bottom: 28rpx;
+  gap: 16rpx;
+}
+
+.msg-user {
+  flex-direction: row-reverse;
+}
+
+.avatar {
+  width: 72rpx;
+  height: 72rpx;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #6DBFA0, #A896D4);
+  border-radius: 50%;
+  font-size: 36rpx;
+  box-shadow: 0 4rpx 12rpx rgba(109, 191, 160, 0.25);
+}
+
+.user-avatar {
+  background: linear-gradient(135deg, #FFD4A3, #FFB4A2);
+}
+
+.bubble-wrap {
+  max-width: 70%;
+  display: flex;
+  flex-direction: column;
+}
+
+.msg-user .bubble-wrap {
+  align-items: flex-end;
+}
+
+.bubble {
+  padding: 20rpx 24rpx;
+  border-radius: 24rpx;
+  background: #FFFFFF;
+  box-shadow: 0 4rpx 16rpx rgba(109, 191, 160, 0.08);
+}
+
+.msg-user .bubble {
+  background: linear-gradient(135deg, #6DBFA0, #8ECFB5);
+}
+
+.bubble-text {
+  font-size: 28rpx;
+  color: #3D5348;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  word-break: break-all;
+}
+
+.msg-user .bubble-text {
+  color: #FFFFFF;
+}
+
+.msg-time {
+  font-size: 20rpx;
+  color: #A8BDB2;
+  margin-top: 8rpx;
+  padding: 0 8rpx;
+}
+
+.typing-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 16rpx;
+  margin-bottom: 28rpx;
+}
+
+.typing-bubble {
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+  padding: 24rpx 28rpx;
+  background: #FFFFFF;
+  border-radius: 24rpx;
+  box-shadow: 0 4rpx 16rpx rgba(109, 191, 160, 0.08);
+}
+
+.typing-dot {
+  width: 12rpx;
+  height: 12rpx;
+  background: #A8BDB2;
+  border-radius: 50%;
+  animation: typingBounce 1.2s ease-in-out infinite;
+}
+
+.typing-dot:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.typing-dot:nth-child(3) {
+  animation-delay: 0.4s;
+}
+
+@keyframes typingBounce {
+  0%, 60%, 100% { transform: translateY(0); opacity: 0.4; }
+  30% { transform: translateY(-8rpx); opacity: 1; }
+}
+
+.quick-section {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: calc(120rpx + env(safe-area-inset-bottom));
+  z-index: 50;
+}
+
+.quick-scroll {
+  width: 100%;
+}
+
+.quick-list {
+  display: inline-flex;
+  gap: 12rpx;
+  padding: 0 24rpx 12rpx;
+}
+
+.quick-chip {
+  flex-shrink: 0;
+  padding: 12rpx 24rpx;
+  background: #FFFFFF;
+  border-radius: 999rpx;
+  font-size: 24rpx;
+  color: #6DBFA0;
+  border: 2rpx solid rgba(109, 191, 160, 0.3);
+  box-shadow: 0 2rpx 8rpx rgba(109, 191, 160, 0.1);
+}
+
+.input-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+  padding: 16rpx 24rpx calc(16rpx + env(safe-area-inset-bottom));
+  background: rgba(255, 255, 255, 0.98);
+  border-top: 1rpx solid rgba(109, 191, 160, 0.15);
+  box-shadow: 0 -4rpx 20rpx rgba(109, 191, 160, 0.06);
+}
+
+.chat-input {
+  flex: 1;
+  min-width: 0;
+  height: 72rpx;
+  padding: 0 24rpx;
+  background: #F4FBF7;
+  border-radius: 999rpx;
+  font-size: 28rpx;
+  color: #3D5348;
+  border: 2rpx solid rgba(109, 191, 160, 0.2);
+}
+
+.send-btn {
+  flex-shrink: 0;
+  padding: 16rpx 28rpx;
+  background: #E0E8E4;
+  border-radius: 999rpx;
+  font-size: 28rpx;
+  color: #A8BDB2;
+  font-weight: 600;
+  transition: all 0.25s;
+}
+
+.send-btn.active {
+  background: linear-gradient(135deg, #6DBFA0, #A896D4);
+  color: #FFFFFF;
+  box-shadow: 0 4rpx 16rpx rgba(109, 191, 160, 0.35);
+}

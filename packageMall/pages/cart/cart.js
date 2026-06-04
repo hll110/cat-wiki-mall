@@ -2,7 +2,7 @@ const { products } = require('../../data/products')
 const app = getApp()
 
 const itemBgs = [
-  'linear-gradient(135deg, #FFE0CC, #FFCCBC)',
+  'linear-gradient(135deg, #FFE8DC, #FFD4C4)',
   'linear-gradient(135deg, #E3F2FD, #BBDEFB)',
   'linear-gradient(135deg, #E8F5E9, #C8E6C9)',
   'linear-gradient(135deg, #FFF3E0, #FFE0B2)',
@@ -19,7 +19,9 @@ Page({
     recommendProducts: [],
     itemBgs,
     statusBarHeight: 44,
-    navBarHeight: 100
+    navBarHeight: 100,
+    defaultAddress: null,
+    addressText: ''
   },
 
   onLoad() {
@@ -34,6 +36,16 @@ Page({
   onShow() {
     this.loadCart()
     this.loadRecommend()
+    this.loadAddress()
+  },
+
+  loadAddress() {
+    app.loadAddresses()
+    const defaultAddress = app.getDefaultAddress()
+    this.setData({
+      defaultAddress,
+      addressText: defaultAddress ? app.formatAddress(defaultAddress) : ''
+    })
   },
 
   loadCart() {
@@ -100,7 +112,7 @@ Page({
     wx.showModal({
       title: '提示',
       content: `确定要删除"${item.name}"吗？`,
-      confirmColor: '#FF7043',
+      confirmColor: '#FF9A76',
       success: (res) => {
         if (res.confirm) {
           app.removeFromCart(item.id)
@@ -146,25 +158,57 @@ Page({
   },
 
   checkout() {
-    const { totalCount, totalPrice } = this.data
+    const { totalCount, totalPrice, defaultAddress } = this.data
     if (totalCount === 0) {
       wx.showToast({ title: '请选择商品', icon: 'none' })
       return
     }
+    if (!defaultAddress) {
+      wx.showModal({
+        title: '请先填写收货地址',
+        content: '结算前需要添加收货地址，方便我们为您发货',
+        confirmText: '去添加',
+        confirmColor: '#6DBFA0',
+        success: (res) => {
+          if (res.confirm) this.goAddress()
+        }
+      })
+      return
+    }
+
+    const addrLine = `${defaultAddress.name} ${defaultAddress.phone}\n${this.data.addressText}`
     wx.showModal({
-      title: '下单成功',
-      content: `已成功下单${totalCount}件商品，合计¥${totalPrice}\n感谢您的购买！`,
-      confirmText: '好的',
-      confirmColor: '#FF7043',
-      showCancel: false,
-      success: () => {
-        const remaining = this.data.cart.filter(item => !item.checked)
-        app.globalData.cart = remaining
-        app.saveCart()
-        this.loadCart()
-        this.loadRecommend()
+      title: '确认下单',
+      content: `收货信息：\n${addrLine}\n\n共${totalCount}件商品，合计¥${totalPrice}`,
+      confirmText: '确认支付',
+      confirmColor: '#6DBFA0',
+      success: (res) => {
+        if (res.confirm) {
+          wx.showModal({
+            title: '下单成功',
+            content: `订单已提交！\n我们将发货至：${defaultAddress.name}（${defaultAddress.phone}）\n感谢您的购买 🐱`,
+            confirmText: '好的',
+            confirmColor: '#6DBFA0',
+            showCancel: false,
+            success: () => {
+              const remaining = this.data.cart.filter(item => !item.checked)
+              app.globalData.cart = remaining
+              app.saveCart()
+              this.loadCart()
+              this.loadRecommend()
+            }
+          })
+        }
       }
     })
+  },
+
+  goAddress() {
+    wx.navigateTo({ url: '/packageMall/pages/address/address?select=1' })
+  },
+
+  goService() {
+    wx.navigateTo({ url: '/packageMall/pages/service/service' })
   },
 
   goBack() {
@@ -173,5 +217,10 @@ Page({
 
   goMall() {
     wx.switchTab({ url: '/pages/mall/mall' })
+  },
+
+  goProductDetail(e) {
+    const id = e.currentTarget.dataset.id
+    wx.navigateTo({ url: `/packageMall/pages/product-detail/product-detail?id=${id}` })
   }
 })

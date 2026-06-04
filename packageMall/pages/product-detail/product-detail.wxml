@@ -1,0 +1,130 @@
+<view class="page" wx:if="{{product}}">
+  <!-- 顶部导航 -->
+  <view class="nav-bar" style="padding-top: {{statusBarHeight}}px;">
+    <view class="nav-row">
+      <view class="nav-btn" bindtap="goBack">
+        <text class="nav-btn-icon">‹</text>
+      </view>
+      <text class="nav-title">商品详情</text>
+      <view class="nav-actions">
+        <view class="nav-btn" bindtap="goService">
+          <text class="nav-btn-icon">💬</text>
+        </view>
+        <view class="nav-btn nav-cart" bindtap="goCart">
+          <text class="nav-btn-icon">🛒</text>
+          <view class="nav-badge" wx:if="{{cartCount > 0}}">{{cartCount > 99 ? '99+' : cartCount}}</view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <scroll-view scroll-y class="main-scroll" style="padding-top: {{navBarHeight}}px;" enhanced show-scrollbar="{{false}}">
+    <!-- 商品主图 -->
+    <view class="hero" style="background: {{heroBg}};">
+      <text class="hero-emoji">{{product.emoji}}</text>
+      <view class="hero-discount" wx:if="{{product.discountPercent > 0}}">{{product.discountPercent}}% OFF</view>
+    </view>
+
+    <!-- 价格信息 -->
+    <view class="price-card">
+      <view class="price-row">
+        <view class="price-main">
+          <text class="price-symbol">¥</text>
+          <text class="price-num">{{product.price}}</text>
+          <text class="price-original" wx:if="{{product.originalPrice > product.price}}">¥{{product.originalPrice}}</text>
+        </view>
+        <text class="price-sales">{{product.salesText}}人付款</text>
+      </view>
+      <text class="product-name">{{product.name}}</text>
+      <text class="product-desc">{{product.description}}</text>
+      <view class="tag-row">
+        <text class="tag" wx:for="{{product.tags}}" wx:key="*this">{{item}}</text>
+        <text class="tag tag-soft">{{product.categoryName}}</text>
+      </view>
+    </view>
+
+    <!-- 规格参数 -->
+    <view class="section-card">
+      <view class="section-header">
+        <text class="section-icon">📋</text>
+        <text class="section-title">商品参数</text>
+      </view>
+      <view class="spec-grid">
+        <view class="spec-item" wx:for="{{product.specs}}" wx:key="label">
+          <text class="spec-icon">{{item.icon}}</text>
+          <text class="spec-label">{{item.label}}</text>
+          <text class="spec-value">{{item.value}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 商品详情 -->
+    <view class="section-card">
+      <view class="section-header">
+        <text class="section-icon">📝</text>
+        <text class="section-title">商品详情</text>
+      </view>
+      <text class="detail-text">{{product.detailText}}</text>
+      <view class="feature-list">
+        <view class="feature-item" wx:for="{{product.features}}" wx:key="*this">
+          <text class="feature-dot">✓</text>
+          <text class="feature-text">{{item}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 服务保障 -->
+    <view class="section-card">
+      <view class="service-row">
+        <view class="service-item">
+          <text>✅</text>
+          <text>正品保障</text>
+        </view>
+        <view class="service-item">
+          <text>🚚</text>
+          <text>满99包邮</text>
+        </view>
+        <view class="service-item">
+          <text>🔄</text>
+          <text>7天退换</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 相关推荐 -->
+    <view class="related-section" wx:if="{{relatedProducts.length > 0}}">
+      <view class="section-header block-pad">
+        <text class="section-icon">💚</text>
+        <text class="section-title">相关推荐</text>
+      </view>
+      <scroll-view scroll-x class="related-scroll" enhanced show-scrollbar="{{false}}">
+        <view class="related-list">
+          <view class="related-card" wx:for="{{relatedProducts}}" wx:key="id" bindtap="goProduct" data-id="{{item.id}}">
+            <view class="related-img" style="background: {{productBgs[index % 4]}};">
+              <text class="related-emoji">{{item.emoji}}</text>
+            </view>
+            <text class="related-name">{{item.name}}</text>
+            <text class="related-price">¥{{item.price}}</text>
+          </view>
+        </view>
+      </scroll-view>
+    </view>
+
+    <view style="height: 160rpx;"></view>
+  </scroll-view>
+
+  <!-- 底部操作栏 -->
+  <view class="bottom-bar">
+    <view class="bar-service" bindtap="goService">
+      <text class="bar-icon">💬</text>
+      <text class="bar-label">客服</text>
+    </view>
+    <view class="bar-cart" bindtap="goCart">
+      <text class="bar-icon">🛒</text>
+      <text class="bar-label">购物车</text>
+      <view class="bar-badge" wx:if="{{cartCount > 0}}">{{cartCount}}</view>
+    </view>
+    <view class="bar-btn bar-add" bindtap="addToCart">加入购物车</view>
+    <view class="bar-btn bar-buy" bindtap="buyNow">立即购买</view>
+  </view>
+</view>

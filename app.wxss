@@ -1,12 +1,12 @@
 /* ═══════════════════════════════════════
-   猫世界 - 全局温馨主题样式
+   猫世界 - 可爱清新暖色主题
    ═══════════════════════════════════════ */
 
 page {
-  background: linear-gradient(180deg, #FFF8F6 0%, #FFF0EC 50%, #FFEAE4 100%);
+  background: linear-gradient(180deg, #FFFBF8 0%, #FFF3EC 50%, #FFEBE3 100%);
   background-attachment: fixed;
   font-family: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Helvetica Neue', sans-serif;
-  color: #3D3D3D;
+  color: #5C4A42;
   font-size: 28rpx;
   line-height: 1.7;
   min-height: 100vh;
@@ -14,23 +14,25 @@ page {
 
 /* ── 色彩系统 ── */
 :root {
-  --coral: #FF7043;
-  --coral-light: #FF8A80;
-  --coral-soft: #FFAB91;
-  --coral-bg: #FFF3F0;
-  --peach: #FFE0B2;
-  --cream: #FFF8E1;
-  --warm-gray: #8D6E63;
-  --text-primary: #3D3D3D;
-  --text-secondary: #757575;
-  --text-light: #A1887F;
+  --coral: #FF9A76;
+  --coral-light: #FFB4A2;
+  --coral-soft: #FFCAB8;
+  --coral-bg: #FFF5F0;
+  --peach: #FFD4A3;
+  --mint: #A8E6CF;
+  --cream: #FFF8ED;
+  --warm-gray: #9A8070;
+  --text-primary: #5C4A42;
+  --text-secondary: #8A7568;
+  --text-light: #B8A090;
   --white: #FFFFFF;
-  --shadow-warm: 0 8rpx 32rpx rgba(255, 112, 67, 0.12);
-  --shadow-soft: 0 4rpx 20rpx rgba(0, 0, 0, 0.06);
+  --shadow-warm: 0 8rpx 32rpx rgba(255, 154, 118, 0.14);
+  --shadow-soft: 0 4rpx 20rpx rgba(92, 74, 66, 0.05);
   --radius-sm: 12rpx;
   --radius-md: 20rpx;
   --radius-lg: 28rpx;
   --radius-xl: 36rpx;
+  --tab-bar-height: calc(160rpx + env(safe-area-inset-bottom));
 }
 
 /* ── 动画 ── */
@@ -90,12 +92,17 @@ page {
 .justify-between { justify-content: space-between; }
 .flex-1 { flex: 1; }
 
+/* ── Tab 页底部留白 ── */
+.tab-page-bottom {
+  height: var(--tab-bar-height);
+}
+
 /* ── 毛玻璃效果 ── */
 .glass {
-  background: rgba(255, 255, 255, 0.75);
+  background: rgba(255, 252, 248, 0.82);
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
-  border: 1rpx solid rgba(255, 255, 255, 0.5);
+  border: 1rpx solid rgba(255, 212, 163, 0.25);
 }
 
 /* ── 卡片 ── */
@@ -109,7 +116,7 @@ page {
 
 .card:active {
   transform: scale(0.98);
-  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.08);
+  box-shadow: 0 2rpx 8rpx rgba(92, 74, 66, 0.06);
 }
 
 /* ── 按钮 ── */
@@ -130,9 +137,9 @@ page {
 .btn:active { transform: scale(0.96); }
 
 .btn-primary {
-  background: linear-gradient(135deg, #FF7043, #FF8A80);
+  background: linear-gradient(135deg, #FF9A76, #FFB4A2);
   color: var(--white);
-  box-shadow: 0 6rpx 20rpx rgba(255, 112, 67, 0.35);
+  box-shadow: 0 6rpx 20rpx rgba(255, 154, 118, 0.3);
 }
 
 .btn-secondary {
@@ -163,34 +170,34 @@ page {
 }
 
 .tag-coral {
-  background: linear-gradient(135deg, #FFE0D6, #FFCCBC);
+  background: linear-gradient(135deg, #FFE8DC, #FFD4C4);
   color: var(--coral);
 }
 
 .tag-peach {
-  background: linear-gradient(135deg, #FFF3E0, #FFE0B2);
-  color: #E65100;
+  background: linear-gradient(135deg, #FFF5E6, #FFE8C8);
+  color: #D4845A;
 }
 
 .tag-green {
-  background: linear-gradient(135deg, #E8F5E9, #C8E6C9);
-  color: #2E7D32;
+  background: linear-gradient(135deg, #E8F8F0, #C8EDD8);
+  color: #4A9B6E;
 }
 
 .tag-blue {
-  background: linear-gradient(135deg, #E3F2FD, #BBDEFB);
-  color: #1565C0;
+  background: linear-gradient(135deg, #E8F4FC, #C8E4F8);
+  color: #5A8FB8;
 }
 
 .tag-purple {
-  background: linear-gradient(135deg, #F3E5F5, #E1BEE7);
-  color: #7B1FA2;
+  background: linear-gradient(135deg, #F5EDFA, #E8D4F0);
+  color: #9B6BB0;
 }
 
 /* ── 分割线 ── */
 .divider {
   height: 1rpx;
-  background: linear-gradient(90deg, transparent, #FFE0D6, transparent);
+  background: linear-gradient(90deg, transparent, #FFE0D0, transparent);
   margin: 24rpx 0;
 }
 
@@ -210,14 +217,14 @@ page {
 
 /* ── 渐变文字 ── */
 .gradient-text {
-  background: linear-gradient(135deg, #FF7043, #FF8A80);
+  background: linear-gradient(135deg, #FF9A76, #FFB4A2);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
 
 /* ── 加载骨架 ── */
 .skeleton {
-  background: linear-gradient(90deg, #F5F5F5 25%, #EEEEEE 50%, #F5F5F5 75%);
+  background: linear-gradient(90deg, #FFF5F0 25%, #FFEBE3 50%, #FFF5F0 75%);
   background-size: 200% 100%;
   animation: shimmer 1.5s infinite;
   border-radius: var(--radius-sm);
@@ -257,7 +264,7 @@ page {
 }
 
 .price-original {
-  color: #CCC;
+  color: #D4C4B8;
   text-decoration: line-through;
   font-size: 22rpx;
   margin-left: 8rpx;

@@ -23,7 +23,7 @@
     <view class="camera-area" wx:if="{{!imageSrc && !result}}">
       <view class="camera-options">
         <view class="option-card" bindtap="takePhoto">
-          <view class="option-icon-wrap" style="background: linear-gradient(135deg, #FF7043, #FF8A80);">
+          <view class="option-icon-wrap" style="background: linear-gradient(135deg, #FF9A76, #FFB4A2);">
             <text class="option-icon">📸</text>
           </view>
           <text class="option-title">拍照识别</text>
@@ -70,7 +70,9 @@
     <view class="result-area" wx:if="{{result}}">
       <view class="result-main card animate-scaleIn">
         <view class="result-header" style="background: {{resultGradient}};">
-          <image class="result-img" src="{{result.image}}" mode="aspectFill" />
+          <view class="result-emoji-wrap">
+            <text class="result-emoji">{{result.emoji}}</text>
+          </view>
           <view class="result-title-wrap">
             <text class="result-name">{{result.name}}</text>
             <view class="confidence-badge">
@@ -120,7 +122,9 @@
         <text class="other-title">也可能是什么品种</text>
         <view class="other-grid">
           <view class="other-card" wx:for="{{otherResults}}" wx:key="id" bindtap="goDetailById" data-id="{{item.id}}">
-            <image class="other-img" src="{{item.image}}" mode="aspectFill" />
+            <view class="other-emoji-wrap">
+              <text class="other-emoji">{{item.emoji}}</text>
+            </view>
             <text class="other-name">{{item.name}}</text>
             <view class="other-bar">
               <view class="other-bar-fill" style="width: {{item.confidence}}%;"></view>
@@ -164,6 +168,6 @@
       </view>
     </view>
 
-    <view style="height: 40rpx;"></view>
+    <view class="tab-page-bottom"></view>
   </scroll-view>
 </view>

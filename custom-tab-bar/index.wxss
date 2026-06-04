@@ -1,0 +1,124 @@
+.tab-bar-wrap {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 9999;
+  padding: 0 28rpx calc(16rpx + env(safe-area-inset-bottom));
+  pointer-events: none;
+}
+
+.tab-bar {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-around;
+  height: 120rpx;
+  padding: 12rpx 16rpx 16rpx;
+  background: rgba(255, 252, 248, 0.92);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border-radius: 48rpx;
+  box-shadow:
+    0 8rpx 32rpx rgba(255, 154, 118, 0.18),
+    0 2rpx 8rpx rgba(255, 180, 162, 0.12),
+    inset 0 1rpx 0 rgba(255, 255, 255, 0.9);
+  border: 2rpx solid rgba(255, 212, 163, 0.35);
+  pointer-events: auto;
+}
+
+.tab-item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6rpx;
+  padding-bottom: 4rpx;
+  position: relative;
+  transition: transform 0.25s ease;
+}
+
+.tab-item:active {
+  transform: scale(0.92);
+}
+
+.tab-icon-box {
+  width: 72rpx;
+  height: 72rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 24rpx;
+  transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.tab-item.active .tab-icon-box:not(.center-box) {
+  background: linear-gradient(135deg, rgba(255, 154, 118, 0.18), rgba(255, 180, 162, 0.22));
+  transform: translateY(-4rpx);
+}
+
+.center-box {
+  width: 96rpx;
+  height: 96rpx;
+  border-radius: 50%;
+  margin-top: -36rpx;
+  background: linear-gradient(145deg, #FFE8D6, #FFD4A3);
+  box-shadow:
+    0 8rpx 24rpx rgba(255, 154, 118, 0.35),
+    inset 0 2rpx 4rpx rgba(255, 255, 255, 0.6);
+  border: 4rpx solid rgba(255, 252, 248, 0.95);
+}
+
+.center-box.center-active {
+  background: linear-gradient(145deg, #FF9A76, #FFB4A2);
+  box-shadow:
+    0 10rpx 28rpx rgba(255, 154, 118, 0.45),
+    inset 0 2rpx 4rpx rgba(255, 255, 255, 0.3);
+  transform: scale(1.05);
+}
+
+.tab-emoji {
+  font-size: 40rpx;
+  line-height: 1;
+}
+
+.center-box .tab-emoji {
+  font-size: 44rpx;
+}
+
+.tab-text {
+  font-size: 20rpx;
+  color: #C4B0A0;
+  font-weight: 500;
+  transition: all 0.3s ease;
+}
+
+.tab-item.active .tab-text {
+  color: #FF9A76;
+  font-weight: 700;
+}
+
+.tab-center .tab-text {
+  margin-top: 2rpx;
+}
+
+.tab-dot {
+  position: absolute;
+  bottom: 0;
+  width: 8rpx;
+  height: 8rpx;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #FF9A76, #FFB4A2);
+  animation: dotPop 0.3s ease;
+}
+
+@keyframes dotPop {
+  from {
+    transform: scale(0);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}

@@ -1,22 +1,41 @@
 {
   "pages": [
     "pages/index/index",
-    "pages/detail/detail",
     "pages/camera/camera",
-    "pages/mall/mall",
-    "pages/cart/cart"
+    "pages/mall/mall"
+  ],
+  "subpackages": [
+    {
+      "root": "packageWiki",
+      "name": "wiki",
+      "pages": [
+        "pages/detail/detail"
+      ]
+    },
+    {
+      "root": "packageMall",
+      "name": "mall",
+      "pages": [
+        "pages/cart/cart",
+        "pages/product-detail/product-detail",
+        "pages/address/address",
+        "pages/address-edit/address-edit",
+        "pages/service/service"
+      ]
+    }
   ],
   "window": {
-    "navigationBarBackgroundColor": "#FF8A80",
+    "navigationBarBackgroundColor": "#FFB4A2",
     "navigationBarTitleText": "猫世界",
     "navigationBarTextStyle": "white",
-    "backgroundColor": "#FFF8F6",
+    "backgroundColor": "#FFFBF8",
     "backgroundTextStyle": "dark"
   },
   "tabBar": {
-    "color": "#BBBBBB",
-    "selectedColor": "#FF7043",
-    "backgroundColor": "#FFFFFF",
+    "custom": true,
+    "color": "#C4B0A0",
+    "selectedColor": "#FF9A76",
+    "backgroundColor": "#FFFCF8",
     "borderStyle": "white",
     "list": [
       {
@@ -39,8 +58,7 @@
       }
     ]
   },
+  "lazyCodeLoading": "requiredComponents",
   "sitemapLocation": "sitemap.json",
-  "usingComponents": {
-    "cat-card": "/components/cat-card/cat-card"
-  }
+  "usingComponents": {}
 }

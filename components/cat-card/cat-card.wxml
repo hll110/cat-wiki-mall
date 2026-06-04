@@ -2,7 +2,9 @@
   <view class="card-bg" style="background: {{bgGradient}};"></view>
   <view class="card-content">
     <view class="card-left">
-      <image class="card-img" src="{{cat.image}}" mode="aspectFill" lazy-load />
+      <view class="card-img card-emoji-wrap">
+        <text class="card-emoji">{{cat.emoji}}</text>
+      </view>
     </view>
     <view class="card-center">
       <view class="card-name-wrap">

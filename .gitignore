@@ -1,0 +1,22 @@
+# 依赖与构建
+node_modules/
+miniprogram_npm/
+
+# 编辑器 / IDE
+.cursor/
+.vscode/
+.idea/
+
+# 系统文件
+.DS_Store
+Thumbs.db
+
+# 本地私有配置（勿上传）
+project.private.config.json
+
+# 脚本与文档（非小程序运行所需）
+scripts/
+*.md
+
+# Cursor 在 .git 内的索引（若被工具扫描会导致 ENOENT）
+.git/cursor/

@@ -1,0 +1,90 @@
+<view class="page">
+  <view class="nav-bar" style="padding-top: {{statusBarHeight}}px;">
+    <view class="nav-row">
+      <view class="nav-back" bindtap="goBack">
+        <text class="back-icon">‹</text>
+      </view>
+      <view class="nav-center">
+        <text class="nav-title">客服小喵</text>
+        <text class="nav-status">在线 · 通常秒回</text>
+      </view>
+      <view class="nav-more" bindtap="clearChat">
+        <text>清空</text>
+      </view>
+    </view>
+  </view>
+
+  <scroll-view
+    scroll-y
+    class="chat-scroll"
+    style="padding-top: {{navBarHeight}}px; padding-bottom: {{inputBarHeight}}px;"
+    scroll-into-view="{{scrollToId}}"
+    scroll-with-animation
+    enhanced
+    show-scrollbar="{{false}}"
+  >
+    <view class="chat-list">
+      <view
+        id="msg-{{item.id}}"
+        class="msg-row {{item.type === 'user' ? 'msg-user' : 'msg-service'}}"
+        wx:for="{{messages}}"
+        wx:key="id"
+      >
+        <view class="avatar" wx:if="{{item.type === 'service'}}">
+          <text>🐱</text>
+        </view>
+        <view class="bubble-wrap">
+          <view class="bubble">
+            <text class="bubble-text" user-select>{{item.content}}</text>
+          </view>
+          <text class="msg-time">{{item.time}}</text>
+        </view>
+        <view class="avatar user-avatar" wx:if="{{item.type === 'user'}}">
+          <text>😊</text>
+        </view>
+      </view>
+
+      <view class="typing-row" wx:if="{{isTyping}}">
+        <view class="avatar"><text>🐱</text></view>
+        <view class="typing-bubble">
+          <view class="typing-dot"></view>
+          <view class="typing-dot"></view>
+          <view class="typing-dot"></view>
+        </view>
+      </view>
+    </view>
+  </scroll-view>
+
+  <!-- 快捷问题 -->
+  <view class="quick-section" wx:if="{{!isTyping && inputText.length === 0}}">
+    <scroll-view scroll-x class="quick-scroll" enhanced show-scrollbar="{{false}}">
+      <view class="quick-list">
+        <view
+          class="quick-chip"
+          wx:for="{{quickQuestions}}"
+          wx:key="*this"
+          bindtap="sendQuick"
+          data-question="{{item}}"
+        >
+          <text>{{item}}</text>
+        </view>
+      </view>
+    </scroll-view>
+  </view>
+
+  <!-- 输入栏 -->
+  <view class="input-bar">
+    <input
+      class="chat-input"
+      placeholder="输入您的问题..."
+      placeholder-style="color: #A8BDB2;"
+      value="{{inputText}}"
+      bindinput="onInput"
+      confirm-type="send"
+      bindconfirm="sendMessage"
+    />
+    <view class="send-btn {{inputText.length > 0 ? 'active' : ''}}" bindtap="sendMessage">
+      <text>发送</text>
+    </view>
+  </view>
+</view>

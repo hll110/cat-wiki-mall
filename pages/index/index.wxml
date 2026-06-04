@@ -12,7 +12,7 @@
     <view class="search-section">
       <view class="search-bar glass">
         <text class="search-icon">🔍</text>
-        <input class="search-input" placeholder="搜索猫咪品种、产地..." placeholder-style="color: #CDB8A8;" value="{{keyword}}" bindinput="onSearch" />
+        <input class="search-input" placeholder="搜索猫咪品种、产地..." placeholder-style="color: #D4C4B8;" value="{{keyword}}" bindinput="onSearch" />
         <text class="search-clear" wx:if="{{keyword}}" bindtap="clearSearch">✕</text>
       </view>
     </view>
@@ -27,10 +27,12 @@
         <text class="section-date">{{todayStr}}</text>
       </view>
       <view class="daily-card" bindtap="goDaily">
-        <view class="daily-bg" style="background: linear-gradient(135deg, #FF7043, #FF8A80, #FFAB91);"></view>
+        <view class="daily-bg" style="background: linear-gradient(135deg, #FF9A76, #FFB4A2, #FFCAB8);"></view>
         <view class="daily-content">
           <view class="daily-left">
-            <image class="daily-img" src="{{dailyCat.image}}" mode="aspectFill" />
+            <view class="daily-img daily-emoji-wrap">
+              <text class="daily-emoji">{{dailyCat.emoji}}</text>
+            </view>
           </view>
           <view class="daily-right">
             <text class="daily-name">{{dailyCat.name}}</text>
@@ -126,6 +128,6 @@
     </view>
 
     <!-- 底部留白 -->
-    <view style="height: 40rpx;"></view>
+    <view class="tab-page-bottom"></view>
   </scroll-view>
 </view>

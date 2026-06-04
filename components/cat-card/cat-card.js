@@ -1,5 +1,5 @@
 const gradients = [
-  'linear-gradient(135deg, #FF7043, #FF8A80)',
+  'linear-gradient(135deg, #FF9A76, #FFB4A2)',
   'linear-gradient(135deg, #FFB74D, #FFCC80)',
   'linear-gradient(135deg, #4FC3F7, #81D4FA)',
   'linear-gradient(135deg, #81C784, #A5D6A7)',
@@ -28,7 +28,7 @@ Component({
   methods: {
     onTap() {
       wx.navigateTo({
-        url: `/pages/detail/detail?id=${this.data.cat.id}`
+        url: `/packageWiki/pages/detail/detail?id=${this.data.cat.id}`
       })
     }
   }

@@ -25,6 +25,25 @@
 
     <!-- 购物车列表 -->
     <view class="cart-list" wx:if="{{cart.length > 0}}">
+      <!-- 收货地址 -->
+      <view class="address-card" bindtap="goAddress">
+        <view class="address-icon-wrap">
+          <text class="address-icon">📍</text>
+        </view>
+        <view class="address-info" wx:if="{{defaultAddress}}">
+          <view class="address-user">
+            <text class="address-name">{{defaultAddress.name}}</text>
+            <text class="address-phone">{{defaultAddress.phone}}</text>
+          </view>
+          <text class="address-detail">{{addressText}}</text>
+        </view>
+        <view class="address-info" wx:else>
+          <text class="address-empty-title">请添加收货地址</text>
+          <text class="address-empty-desc">点击填写地址，方便发货</text>
+        </view>
+        <text class="address-arrow">›</text>
+      </view>
+
       <!-- 购物车头部信息 -->
       <view class="cart-header">
         <text class="cart-header-title">已选 {{totalCount}} 件商品</text>
@@ -78,14 +97,14 @@
       </view>
       <scroll-view scroll-x class="recommend-scroll" enhanced show-scrollbar="{{false}}">
         <view class="recommend-list">
-          <view class="recommend-item" wx:for="{{recommendProducts}}" wx:key="id" bindtap="addRecommend" data-product="{{item}}">
-            <view class="rec-img" style="background: {{itemBgs[index % 4]}};">
+          <view class="recommend-item" wx:for="{{recommendProducts}}" wx:key="id">
+            <view class="rec-img" style="background: {{itemBgs[index % 4]}};" bindtap="goProductDetail" data-id="{{item.id}}">
               <text class="rec-emoji">{{item.emoji}}</text>
             </view>
-            <text class="rec-name">{{item.name}}</text>
+            <text class="rec-name" bindtap="goProductDetail" data-id="{{item.id}}">{{item.name}}</text>
             <view class="rec-bottom">
-              <text class="rec-price">¥{{item.price}}</text>
-              <view class="rec-add-btn">
+              <text class="rec-price" bindtap="goProductDetail" data-id="{{item.id}}">¥{{item.price}}</text>
+              <view class="rec-add-btn" bindtap="addRecommend" data-product="{{item}}">
                 <text>+</text>
               </view>
             </view>
@@ -99,6 +118,10 @@
 
   <!-- 底部结算栏 -->
   <view class="checkout-bar" wx:if="{{cart.length > 0}}">
+    <view class="checkout-service" bindtap="goService">
+      <text class="service-icon">💬</text>
+      <text class="service-label">客服</text>
+    </view>
     <view class="checkout-left">
       <view class="select-all" bindtap="toggleSelectAll">
         <view class="check-wrap {{allChecked ? 'checked' : ''}}">

@@ -1,8 +1,8 @@
-const { cats } = require('../../data/cats')
+const { cats } = require('../../../data/cats')
 const app = getApp()
 
 const heroGradients = [
-  'linear-gradient(135deg, #FF7043, #FF8A80, #FFAB91)',
+  'linear-gradient(135deg, #FF9A76, #FFB4A2, #FFCAB8)',
   'linear-gradient(135deg, #FFB74D, #FFCC80, #FFE0B2)',
   'linear-gradient(135deg, #4FC3F7, #81D4FA, #B3E5FC)',
   'linear-gradient(135deg, #81C784, #A5D6A7, #C8E6C9)',
@@ -11,7 +11,7 @@ const heroGradients = [
 ]
 
 const colorMap = [
-  '#7986CB', '#90A4AE', '#A1887F', '#FF8A65',
+  '#7986CB', '#90A4AE', '#B8A090', '#FF8A65',
   '#E57373', '#81C784', '#64B5F6', '#FFD54F'
 ]
 
@@ -63,7 +63,7 @@ Page({
     const { cat } = this.data
     return {
       title: `来认识一下${cat.name}吧！`,
-      path: `/pages/detail/detail?id=${cat.id}`
+      path: `/packageWiki/pages/detail/detail?id=${cat.id}`
     }
   }
 })

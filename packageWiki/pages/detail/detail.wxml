@@ -19,7 +19,7 @@
       <view class="hero-deco hero-deco-2"></view>
       <view class="hero-content">
         <view class="hero-img-wrap">
-          <image class="hero-img" src="{{cat.image}}" mode="aspectFill" />
+          <text class="hero-emoji">{{cat.emoji}}</text>
         </view>
         <view class="hero-name-wrap">
           <text class="hero-name">{{cat.name}}</text>
